@@ -13,6 +13,7 @@
     "db:migrate:remote": "wrangler d1 migrations apply notedayof-db --remote"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "latest",
     "@types/react": "^19.3.4",
@@ -26,9 +27,13 @@
     "typescript": "^7"
   },
   "dependencies": {
+    "@radix-ui/react-select": "^2.5.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "geist": "^1.10.0",
     "hono": "^5.0.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   }
 }

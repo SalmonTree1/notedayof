@@ -22,6 +22,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .env.production.local
 .env.local
 
+# generated Cloudflare worker types (regenerate with `wrangler types`)
+worker-configuration.d.ts
+
 # caches
 .eslintcache
 .cache
@@ -34,3 +37,5 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .DS_Store
 
 TIL.md
+PLAN.md
+designs/

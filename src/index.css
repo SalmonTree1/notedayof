@@ -3,14 +3,99 @@
 @import "geist/css/mono.css";
 @import "geist/css/pixel.css";
 
+/* THEME TOKENS — tweak colors, fonts and surfaces here for the whole app.
+   Dark is the default; [data-theme="light"] overrides the same variables. */
+:root {
+  --surface: #111111;
+  --panel: #161617;
+  --field: #27272a;
+  --pill: #2c2c2f;
+  --line: #262626;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --accent: #a8322c;
+  --accent-hover: #bc3a33;
+  --danger: #e06a63;
+  --ring: #d2554d;
+  --overlay: rgba(0, 0, 0, 0.7);
+  --row-hover: rgba(255, 255, 255, 0.015);
+}
+
+[data-theme="light"] {
+  --surface: #f7f7f4;
+  --panel: #ffffff;
+  --field: #ebebe6;
+  --pill: #dfdfd8;
+  --line: #ddddd6;
+  --ink: #18181b;
+  --muted: #57575d;
+  --faint: #86868c;
+  --accent: #a8322c;
+  --accent-hover: #bc3a33;
+  --danger: #c23b32;
+  --ring: #d2554d;
+  --overlay: rgba(17, 17, 17, 0.35);
+  --row-hover: rgba(0, 0, 0, 0.02);
+}
+
 @theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-pixel: var(--font-geist-pixel);
+
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-field: var(--field);
+  --color-pill: var(--pill);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
 }
 
 html,
 body {
-  background: #0b0b0d;
-  color: #ececef;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-geist-sans);
+}
+
+/* Opacity-only: a transform here would trap position:fixed overlays inside <main>. */
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(6px) scale(0.98); }
+}
+
+.animate-fade { animation: fade 200ms ease-out both; }
+.animate-pop { animation: pop 220ms ease-out both; }
+.dialog-backdrop-out { animation: fade-out 180ms ease-in both; }
+.dialog-window-out { animation: pop-out 180ms ease-in both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade,
+  .animate-pop,
+  .dialog-backdrop-out,
+  .dialog-window-out {
+    animation: none;
+  }
 }
