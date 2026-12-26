@@ -4,9 +4,9 @@ import { cn } from '../../lib/utils'
 const EXIT_MS = 180
 
 const SIZES = {
-  sm: 'max-w-sm sm:max-w-md',
-  md: 'max-w-md sm:max-w-2xl',
-  lg: 'max-w-lg sm:max-w-3xl',
+  sm: 'max-w-[260px] sm:max-w-[320px]',
+  md: 'max-w-[320px] sm:max-w-[400px]',
+  lg: 'max-w-[340px] sm:max-w-[480px]',
 }
 
 // One popup primitive for the whole app. Customize size, label and content;
@@ -47,7 +47,7 @@ export function Dialog({
     <div
       onClick={close}
       className={cn(
-        'fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] px-6 backdrop-blur-md',
+        'fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] px-4 backdrop-blur-md',
         closing ? 'dialog-backdrop-out' : 'animate-fade'
       )}
     >
@@ -57,7 +57,7 @@ export function Dialog({
         aria-label={label}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          'w-full rounded-2xl border border-line bg-panel p-6 shadow-2xl sm:p-10',
+          'w-full rounded-xl border border-line bg-panel p-5 shadow-2xl sm:p-6',
           SIZES[size],
           closing ? 'dialog-window-out' : 'animate-pop'
         )}
@@ -71,13 +71,13 @@ export function Dialog({
 export function DialogHeader({ label, onClose }: { label: string; onClose: () => void }) {
   return (
     <div className="flex items-center justify-between">
-      <p className="font-mono text-[16px] uppercase tracking-wider text-faint sm:text-[19px]">
+      <p className="font-mono text-[11px] uppercase tracking-wider text-faint sm:text-[12px]">
         {label}
       </p>
       <button
         type="button"
         onClick={onClose}
-        className="text-[17px] text-muted transition-colors hover:text-ink sm:text-[20px]"
+        className="text-[12px] text-muted transition-colors hover:text-ink sm:text-[13px]"
       >
         Close
       </button>

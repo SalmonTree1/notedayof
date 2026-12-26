@@ -15,15 +15,15 @@ export function Select({
 }) {
   return (
     <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
-      <SelectPrimitive.Trigger className="inline-flex h-14 w-full items-center justify-between rounded-lg bg-field px-4 text-[19px] text-ink transition focus-visible:outline-1 focus-visible:outline-muted data-[state=open]:outline-1 data-[state=open]:outline-muted sm:text-[21px]">
+      <SelectPrimitive.Trigger className="inline-flex h-9 w-full items-center justify-between rounded-md bg-field px-3 text-[13px] text-ink transition focus-visible:outline-1 focus-visible:outline-muted data-[state=open]:outline-1 data-[state=open]:outline-muted sm:text-[14px]">
         <SelectPrimitive.Value placeholder={placeholder} />
-        <SelectPrimitive.Icon className="ml-2 text-muted">▾</SelectPrimitive.Icon>
+        <SelectPrimitive.Icon className="ml-1.5 text-muted">▾</SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
           position="popper"
           sideOffset={6}
-          className="animate-pop z-[60] max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-line bg-panel p-1 shadow-2xl"
+          className="animate-pop z-[60] max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-line bg-panel p-0.5 shadow-2xl"
         >
           <SelectPrimitive.Viewport className="max-h-80 overflow-y-auto">
             {children}
@@ -38,7 +38,7 @@ export function SelectItem({ value, children }: { value: string; children: React
   return (
     <SelectPrimitive.Item
       value={value}
-      className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[17px] text-ink outline-none transition-colors hover:bg-pill data-[highlighted]:bg-pill sm:text-[20px]"
+      className="flex cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-[12px] text-ink outline-none transition-colors hover:bg-pill data-[highlighted]:bg-pill sm:text-[13px]"
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="font-mono text-accent">✓</SelectPrimitive.ItemIndicator>

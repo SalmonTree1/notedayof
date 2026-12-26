@@ -49,3 +49,15 @@ AI executes scaffolding, boilerplate, and well-scoped diffs. The human owns arch
 2. **Never silently fix:** When adding or changing backend logic, leave a 2-line note explaining _what breaks_ if an input is missing, malformed, or unauthorized.
 3. **One verification command:** After any backend change, print the exact `curl` command (including one bad-input check) to verify it.
 4. **Update `TIL.md` only when asked**, or flag one non-obvious gotcha worth logging at the end of the turn.
+
+## Modularity & file placement (anti-spaghetti, anti-overengineering)
+- **Split only at real seams:** Keep UI rendering, API `fetch` calls, date/deep-link helpers, and Hono route handlers in separate files—not all inside `App.tsx` or `worker/src/index.ts`.
+- **Target layout:**
+  - `src/pages/` — one screen per file (`HomePage.tsx`, etc.) + thin local state.
+  - `src/lib/` — plain functions only (`api.ts`, `dates.ts`, `links.ts`). No classes, registries, or event buses.
+  - `src/components/ui/` — primitives only; keep feature-specific cards/forms next to the page until reused by 2+ screens.
+  - `worker/src/routes/` — one Hono router per resource (`contacts.ts`, `pending.ts`); `worker/src/index.ts` only mounts routes and middleware.
+  - `worker/src/db/` (only if needed) — raw D1 query helpers returning plain objects, no ORM/repository wrappers.
+- **Rule of three (for extraction):** Do not extract a shared component or helper for a single use. Inline it first; extract only when a second screen/route needs the exact same logic.
+- **Delete-friendly code:** Prefer small, boring functions with explicit props/params over clever indirection, HOCs, or config-driven renderers. If you want to rip a feature out in one `git revert` or file delete, it should live in one obvious place.
+- **No barrel-file bloat:** Import directly from the module file; don't create `index.ts` re-export chains just to make imports look tidy.
