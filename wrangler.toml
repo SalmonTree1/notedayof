@@ -1,0 +1,8 @@
+name = "notedayof"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "notedayof-db"
+database_id = "dcde8929-a459-466a-9954-f36acfda6c86"
